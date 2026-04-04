@@ -87,6 +87,12 @@ In conclusion, all age groups used the internet more in 2015 than 2005. The youn
           tip: "Instead of a generic conclusion, the Band 7.5 answer uses 'Notably' to highlight a key contrast, which adds analytical depth rather than simply summarising."
         },
       ],
+      strategy: [
+        { title: "Step 1: Paraphrase", text: "Start by rewriting the prompt in your own words. Use synonyms like 'proportion' for 'percentage' or 'illustrates' for 'shows' to demonstrate vocabulary range." },
+        { title: "Step 2: The Overview", text: "Identify the most obvious trend. For this bar chart, note that all groups increased and younger people consistently used the internet more than older ones." },
+        { title: "Step 3: Group Data", text: "Don't describe every bar individually. Group the younger cohorts (16-34) and contrast them with the older ones (55+) to make logical comparisons." },
+        { title: "Step 4: Use Comparisons", text: "Use comparative language like 'more than doubled', 'sharply', or 'consistently higher' to show you are analyzing the data, not just listing it." }
+      ],
     },
   },
 
@@ -174,6 +180,12 @@ Overall, China and India increased their emissions but Germany decreased. USA in
           band75example: "Overall, the most striking trend is China's dramatic and sustained rise, which transformed it from the second-largest emitter in 1990 to by far the largest by 2020.",
           tip: "The Band 7.5 overview uses a relative clause ('which transformed it...') to embed the comparison within the summary itself, making it more informative and less formulaic."
         },
+      ],
+      strategy: [
+        { title: "Step 1: Identify Trends", text: "Look for the general direction of each line. Are they going up, down, or staying stable? Use words like 'steadily', 'dramatically', or 'gradually'." },
+        { title: "Step 2: Compare Countries", text: "Don't just list data for one country at a time. Compare them! For example, note when China surpassed the USA or how Germany's trend was unique." },
+        { title: "Step 3: Highlight Peaks", text: "Identify the highest and lowest points. The USA's peak in 2005 is a key feature that should be reported with specific data." },
+        { title: "Step 4: Use Time Phrases", text: "Vary your time expressions: 'over the 30-year period', 'between 1990 and 2020', 'by the end of the decade', or 'throughout the period'." }
       ],
     },
   },
@@ -278,6 +290,12 @@ To summarize, families spent less on food in 2010 than 1970. They spent more on 
           tip: "The Band 7.5 conclusion interprets the overall pattern with analytical language ('point to', 'diminishing share', 'gained prominence') rather than simply restating the data, which is far more impressive."
         },
       ],
+      strategy: [
+        { title: "Step 1: Compare Proportions", text: "Pie charts are about parts of a whole. Use language like 'accounted for', 'represented', 'made up', or 'constituted' when reporting percentages." },
+        { title: "Step 2: Contrast Changes", text: "Focus on how segments grew or shrank between the two charts. For example, note the 15 percentage point drop in food spending." },
+        { title: "Step 3: Group Small Segments", text: "If there are many small segments, group them together in your description to avoid a repetitive list. Focus on the 'biggest' and 'smallest' changes." },
+        { title: "Step 4: Analytical Overview", text: "Go beyond 'some went up, some went down'. Try to interpret the data—e.g., spending shifted from necessities (food) to lifestyle (leisure)." }
+      ],
     },
   },
 ];
@@ -293,7 +311,7 @@ function BarChart({ data }: { data: any }) {
         {data.datasets.map((ds: any, i: number) => (
           <div key={i} style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 12 }}>
             <div style={{ width: 12, height: 12, borderRadius: 2, background: colors[i] }} />
-            <span style={{ color: "#94a3b8" }}>{ds.label}</span>
+            <span style={{ color: "#64748b" }}>{ds.label}</span>
           </div>
         ))}
       </div>
@@ -331,7 +349,7 @@ function LineChart({ data }: { data: any }) {
         {data.datasets.map((ds: any, i: number) => (
           <div key={i} style={{ display: "flex", alignItems: "center", gap: 5, fontSize: 11 }}>
             <div style={{ width: 20, height: 2, background: colors[i] }} />
-            <span style={{ color: "#94a3b8" }}>{ds.label}</span>
+            <span style={{ color: "#64748b" }}>{ds.label}</span>
           </div>
         ))}
       </div>
@@ -341,7 +359,7 @@ function LineChart({ data }: { data: any }) {
           const val = Math.round(max - t * (max - min));
           return (
             <g key={i}>
-              <line x1={pad.l} x2={W - pad.r} y1={y} y2={y} stroke="#1e293b" strokeWidth={0.5} />
+              <line x1={pad.l} x2={W - pad.r} y1={y} y2={y} stroke="#e2e8f0" strokeWidth={0.5} />
               <text x={pad.l - 4} y={y + 4} textAnchor="end" fontSize={9} fill="#64748b">{val}</text>
             </g>
           );
@@ -381,7 +399,7 @@ function PieChart({ data }: { data: any }) {
       start = end;
       return (
         <g key={i}>
-          <path d={path} fill={PIE_COLORS[i]} stroke="#0f172a" strokeWidth={1} />
+          <path d={path} fill={PIE_COLORS[i]} stroke="#ffffff" strokeWidth={1} />
           <text x={lx} y={ly} textAnchor="middle" dominantBaseline="middle" fontSize={9} fill="#fff" fontWeight="bold">{seg.value}%</text>
         </g>
       );
@@ -391,15 +409,15 @@ function PieChart({ data }: { data: any }) {
     <div>
       <svg width="100%" viewBox="0 0 340 170" style={{ display: "block" }}>
         {renderPie(data.datasets[0].segments, 85, 85, 70)}
-        <text x={85} y={165} textAnchor="middle" fontSize={11} fill="#94a3b8">{data.datasets[0].label}</text>
+        <text x={85} y={165} textAnchor="middle" fontSize={11} fill="#64748b">{data.datasets[0].label}</text>
         {renderPie(data.datasets[1].segments, 255, 85, 70)}
-        <text x={255} y={165} textAnchor="middle" fontSize={11} fill="#94a3b8">{data.datasets[1].label}</text>
+        <text x={255} y={165} textAnchor="middle" fontSize={11} fill="#64748b">{data.datasets[1].label}</text>
       </svg>
       <div style={{ display: "flex", gap: 10, flexWrap: "wrap", justifyContent: "center", marginTop: 4 }}>
         {data.datasets[0].segments.map((seg: any, i: number) => (
           <div key={i} style={{ display: "flex", alignItems: "center", gap: 4, fontSize: 10 }}>
             <div style={{ width: 10, height: 10, borderRadius: 2, background: PIE_COLORS[i] }} />
-            <span style={{ color: "#94a3b8" }}>{seg.label}</span>
+            <span style={{ color: "#64748b" }}>{seg.label}</span>
           </div>
         ))}
       </div>
@@ -450,26 +468,26 @@ export default function App() {
   };
 
   const s: Record<string, React.CSSProperties> = {
-    app: { minHeight: "100vh", background: "#0a0f1e", color: "#e2e8f0", fontFamily: "'Georgia', 'Times New Roman', serif" },
-    header: { background: "linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%)", borderBottom: "1px solid #1e293b", padding: "20px 24px", display: "flex", alignItems: "center", justifyContent: "space-between" },
+    app: { minHeight: "100vh", background: "#f8fafc", color: "#1e293b", fontFamily: "'Inter', 'system-ui', sans-serif" },
+    header: { background: "linear-gradient(135deg, #1e293b 0%, #334155 100%)", borderBottom: "1px solid #e2e8f0", padding: "20px 24px", display: "flex", alignItems: "center", justifyContent: "space-between" },
     logo: { fontSize: 22, fontWeight: "bold", letterSpacing: "0.05em", color: "#f8fafc" },
     badge: { background: "#4f46e5", color: "#e0e7ff", padding: "4px 12px", borderRadius: 20, fontSize: 12, fontFamily: "monospace", letterSpacing: "0.08em" },
-    container: { maxWidth: 820, margin: "0 auto", padding: "32px 20px" },
-    card: { background: "#0f172a", border: "1px solid #1e293b", borderRadius: 12, padding: 24, marginBottom: 20 },
-    taskCard: { background: "#0f172a", border: "1px solid #1e293b", borderRadius: 12, padding: 20, marginBottom: 16, cursor: "pointer", transition: "border-color 0.2s, transform 0.15s" },
-    primaryBtn: { background: "linear-gradient(135deg, #4f46e5, #7c3aed)", color: "#fff", border: "none", borderRadius: 8, padding: "10px 22px", fontSize: 14, cursor: "pointer", fontFamily: "Georgia, serif", letterSpacing: "0.03em" },
-    secondaryBtn: { background: "none", border: "1px solid #1e293b", color: "#64748b", borderRadius: 8, padding: "8px 16px", cursor: "pointer", fontSize: 13 },
-    greenBtn: { background: "linear-gradient(135deg, #059669, #047857)", color: "#fff", border: "none", borderRadius: 8, padding: "12px 28px", fontSize: 15, cursor: "pointer", fontFamily: "Georgia, serif" },
-    textarea: { width: "100%", minHeight: 240, background: "#0a0f1e", border: "1px solid #1e293b", borderRadius: 8, color: "#e2e8f0", fontSize: 15, lineHeight: 1.7, padding: 16, resize: "vertical", fontFamily: "Georgia, serif", outline: "none", boxSizing: "border-box" },
-    timer: { fontFamily: "monospace", fontSize: 22, color: timeLeft < 120 ? "#f87171" : timeLeft < 300 ? "#fbbf24" : "#4ade80", letterSpacing: "0.1em" },
+    container: { maxWidth: 1000, margin: "0 auto", padding: "32px 20px" },
+    card: { background: "#ffffff", border: "1px solid #e2e8f0", borderRadius: 12, padding: 24, marginBottom: 20, boxShadow: "0 1px 3px 0 rgb(0 0 0 / 0.1)" },
+    taskCard: { background: "#ffffff", border: "1px solid #e2e8f0", borderRadius: 12, padding: 20, marginBottom: 16, cursor: "pointer", transition: "all 0.2s", boxShadow: "0 1px 2px 0 rgb(0 0 0 / 0.05)" },
+    primaryBtn: { background: "linear-gradient(135deg, #4f46e5, #7c3aed)", color: "#fff", border: "none", borderRadius: 8, padding: "10px 22px", fontSize: 14, cursor: "pointer", fontWeight: "500", letterSpacing: "0.01em" },
+    secondaryBtn: { background: "#fff", border: "1px solid #e2e8f0", color: "#64748b", borderRadius: 8, padding: "8px 16px", cursor: "pointer", fontSize: 13, fontWeight: "500" },
+    greenBtn: { background: "linear-gradient(135deg, #059669, #047857)", color: "#fff", border: "none", borderRadius: 8, padding: "12px 28px", fontSize: 15, cursor: "pointer", fontWeight: "500" },
+    textarea: { width: "100%", minHeight: 240, background: "#ffffff", border: "1px solid #e2e8f0", borderRadius: 8, color: "#1e293b", fontSize: 15, lineHeight: 1.7, padding: 16, resize: "vertical", outline: "none", boxSizing: "border-box" },
+    timer: { fontFamily: "monospace", fontSize: 22, color: timeLeft < 120 ? "#ef4444" : timeLeft < 300 ? "#f59e0b" : "#10b981", letterSpacing: "0.1em", fontWeight: "bold" },
   };
 
   const TabBtn = ({ id, label, color }: { id: string, label: string, color?: string }) => (
     <button onClick={() => setActiveTab(id)} style={{
       padding: "8px 18px", borderRadius: 8, border: "none", cursor: "pointer", fontSize: 13,
       fontFamily: "Georgia, serif", letterSpacing: "0.03em",
-      background: activeTab === id ? (color || "#4f46e5") : "#1e293b",
-      color: activeTab === id ? "#fff" : "#64748b",
+      background: activeTab === id ? (color || "#4f46e5") : "#f1f5f9",
+      color: activeTab === id ? "#fff" : "#475569",
       transition: "all 0.2s",
     }}>{label}</button>
   );
@@ -489,22 +507,22 @@ export default function App() {
         {phase === "select" && (
           <>
             <div style={{ marginBottom: 28 }}>
-              <h2 style={{ fontSize: 26, fontWeight: "bold", color: "#f1f5f9", marginBottom: 8 }}>Choose Your Task</h2>
-              <p style={{ color: "#64748b", fontSize: 14, lineHeight: 1.6 }}>
+              <h2 style={{ fontSize: 26, fontWeight: "bold", color: "#1e293b", marginBottom: 8 }}>Choose Your Task</h2>
+              <p style={{ color: "#475569", fontSize: 14, lineHeight: 1.6 }}>
                 Select a chart to practise. Try writing your own response first, then view a{" "}
-                <strong style={{ color: "#60a5fa" }}>Band 6.5 model answer</strong> with annotated key sentences and tips to reach{" "}
-                <strong style={{ color: "#34d399" }}>Band 7.5</strong>.
+                <strong style={{ color: "#2563eb" }}>Band 6.5 model answer</strong> with annotated key sentences and tips to reach{" "}
+                <strong style={{ color: "#059669" }}>Band 7.5</strong>.
               </p>
             </div>
             {TASKS.map((task) => (
               <div key={task.id} style={s.taskCard}
-                onMouseEnter={e => { e.currentTarget.style.borderColor = "#4f46e5"; e.currentTarget.style.transform = "translateY(-2px)"; }}
-                onMouseLeave={e => { e.currentTarget.style.borderColor = "#1e293b"; e.currentTarget.style.transform = "none"; }}>
+                onMouseEnter={e => { e.currentTarget.style.borderColor = "#4f46e5"; e.currentTarget.style.transform = "translateY(-2px)"; e.currentTarget.style.boxShadow = "0 4px 6px -1px rgb(0 0 0 / 0.1)"; }}
+                onMouseLeave={e => { e.currentTarget.style.borderColor = "#e2e8f0"; e.currentTarget.style.transform = "none"; e.currentTarget.style.boxShadow = "0 1px 2px 0 rgb(0 0 0 / 0.05)"; }}>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 16, flexWrap: "wrap" }}>
                   <div style={{ flex: 1 }}>
-                    <span style={{ background: "#1e1b4b", color: "#818cf8", border: "1px solid #3730a3", borderRadius: 6, padding: "2px 10px", fontSize: 11, letterSpacing: "0.06em" }}>{task.type}</span>
-                    <h3 style={{ fontSize: 17, color: "#f1f5f9", margin: "8px 0 6px" }}>{task.title}</h3>
-                    <p style={{ color: "#64748b", fontSize: 13, lineHeight: 1.5, whiteSpace: "pre-wrap" }}>{task.description}</p>
+                    <span style={{ background: "#e0e7ff", color: "#4338ca", border: "1px solid #c7d2fe", borderRadius: 6, padding: "2px 10px", fontSize: 11, letterSpacing: "0.06em" }}>{task.type}</span>
+                    <h3 style={{ fontSize: 17, color: "#1e293b", margin: "8px 0 6px" }}>{task.title}</h3>
+                    <p style={{ color: "#475569", fontSize: 13, lineHeight: 1.5, whiteSpace: "pre-wrap" }}>{task.description}</p>
                   </div>
                   <button style={s.primaryBtn} onClick={() => startTask(task)}>Start Task →</button>
                 </div>
@@ -519,7 +537,7 @@ export default function App() {
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 20, flexWrap: "wrap", gap: 12 }}>
               <div>
                 <span style={{ fontSize: 12, color: "#64748b", letterSpacing: "0.06em" }}>TASK 1 — {selectedTask.type.toUpperCase()}</span>
-                <h2 style={{ fontSize: 20, color: "#f1f5f9", marginTop: 4 }}>{selectedTask.title}</h2>
+                <h2 style={{ fontSize: 20, color: "#1e293b", marginTop: 4 }}>{selectedTask.title}</h2>
               </div>
               <div style={{ textAlign: "right" }}>
                 <div style={s.timer}>{formatTime(timeLeft)}</div>
@@ -528,19 +546,19 @@ export default function App() {
             </div>
 
             <div style={s.card}>
-              <p style={{ color: "#94a3b8", fontSize: 14, lineHeight: 1.6, marginBottom: 16, whiteSpace: "pre-wrap" }}>{selectedTask.description}</p>
-              <div style={{ background: "#0a0f1e", borderRadius: 8, padding: 16, border: "1px solid #0f172a" }}>
+              <p style={{ color: "#475569", fontSize: 14, lineHeight: 1.6, marginBottom: 16, whiteSpace: "pre-wrap" }}>{selectedTask.description}</p>
+              <div style={{ background: "#f1f5f9", borderRadius: 8, padding: 16, border: "1px solid #e2e8f0" }}>
                 {renderChart(selectedTask)}
               </div>
             </div>
 
             <div style={{ ...s.card, padding: 0, overflow: "hidden" }}>
-              <div style={{ padding: "12px 16px", borderBottom: "1px solid #1e293b", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                <span style={{ fontSize: 12, color: "#475569", letterSpacing: "0.05em" }}>YOUR RESPONSE <span style={{ color: "#374151" }}>(optional)</span></span>
-                <span style={{ fontSize: 13, color: wordCount >= 150 ? "#4ade80" : "#94a3b8" }}>{wordCount} / 150+ words</span>
+              <div style={{ padding: "12px 16px", borderBottom: "1px solid #e2e8f0", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                <span style={{ fontSize: 12, color: "#475569", letterSpacing: "0.05em" }}>YOUR RESPONSE <span style={{ color: "#94a3b8" }}>(optional)</span></span>
+                <span style={{ fontSize: 13, color: wordCount >= 150 ? "#059669" : "#64748b" }}>{wordCount} / 150+ words</span>
               </div>
               <textarea style={s.textarea} placeholder="Try writing your own response first, then view the model answer below..." value={essay} onChange={(e) => setEssay(e.target.value)} />
-              <div style={{ padding: "12px 16px", borderTop: "1px solid #1e293b", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 10 }}>
+              <div style={{ padding: "12px 16px", borderTop: "1px solid #e2e8f0", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 10 }}>
                 <button onClick={() => setPhase("select")} style={s.secondaryBtn}>← Back</button>
                 <button style={s.greenBtn} onClick={viewSample}>View Model Answer →</button>
               </div>
@@ -554,7 +572,7 @@ export default function App() {
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 24, flexWrap: "wrap", gap: 12 }}>
               <div>
                 <span style={{ fontSize: 12, color: "#64748b", letterSpacing: "0.06em" }}>MODEL ANSWER — {selectedTask.type.toUpperCase()}</span>
-                <h2 style={{ fontSize: 20, color: "#f1f5f9", marginTop: 4 }}>{selectedTask.title}</h2>
+                <h2 style={{ fontSize: 20, color: "#1e293b", marginTop: 4 }}>{selectedTask.title}</h2>
               </div>
               <div style={{ display: "flex", gap: 8 }}>
                 <button onClick={() => setPhase("write")} style={s.secondaryBtn}>← Back</button>
@@ -569,6 +587,7 @@ export default function App() {
               <TabBtn id="band75" label="⭐ Band 7.5 Upgrade" color="#059669" />
               <TabBtn id="sentences" label="🔍 Key Sentences" color="#b45309" />
               <TabBtn id="tips" label="🚀 How to Upgrade" color="#7c3aed" />
+              <TabBtn id="strategy" label="💡 Strategy Tips" color="#0891b2" />
             </div>
 
             {/* Comparison View */}
@@ -577,19 +596,19 @@ export default function App() {
                 {essay.trim().length > 20 && (
                   <div style={s.card}>
                     <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 16 }}>
-                      <span style={{ background: "#1e293b", color: "#94a3b8", border: "1px solid #334155", borderRadius: 6, padding: "3px 12px", fontSize: 12, letterSpacing: "0.06em" }}>YOUR ANSWER</span>
+                      <span style={{ background: "#f1f5f9", color: "#475569", border: "1px solid #e2e8f0", borderRadius: 6, padding: "3px 12px", fontSize: 12, letterSpacing: "0.06em" }}>YOUR ANSWER</span>
                       <span style={{ color: "#64748b", fontSize: 13 }}>{wordCount} words</span>
                     </div>
-                    <p style={{ color: "#cbd5e1", fontSize: 15, lineHeight: 1.9, whiteSpace: "pre-wrap" }}>{essay}</p>
+                    <p style={{ color: "#334155", fontSize: 15, lineHeight: 1.9, whiteSpace: "pre-wrap" }}>{essay}</p>
                   </div>
                 )}
                 
                 <div style={s.card}>
                   <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 16 }}>
                     <span style={{ 
-                      background: activeTab === "band50" ? "#334155" : activeTab === "band65" ? "#1e3a5f" : "#064e3b", 
-                      color: activeTab === "band50" ? "#94a3b8" : activeTab === "band65" ? "#60a5fa" : "#34d399", 
-                      border: `1px solid ${activeTab === "band50" ? "#475569" : activeTab === "band65" ? "#1d4ed8" : "#065f46"}`, 
+                      background: activeTab === "band50" ? "#f1f5f9" : activeTab === "band65" ? "#eff6ff" : "#ecfdf5", 
+                      color: activeTab === "band50" ? "#475569" : activeTab === "band65" ? "#1d4ed8" : "#059669", 
+                      border: `1px solid ${activeTab === "band50" ? "#e2e8f0" : activeTab === "band65" ? "#bfdbfe" : "#a7f3d0"}`, 
                       borderRadius: 6, padding: "3px 12px", fontSize: 12, letterSpacing: "0.06em" 
                     }}>
                       {activeTab === "band50" ? "BAND 5.0" : activeTab === "band65" ? "BAND 6.5" : "BAND 7.5"}
@@ -598,20 +617,20 @@ export default function App() {
                       {activeTab === "band50" ? "Limited — repetitive and simple" : activeTab === "band65" ? "Competent — clear and accurate" : "Impressive — precise and analytical"}
                     </span>
                   </div>
-                  <p style={{ color: "#cbd5e1", fontSize: 15, lineHeight: 1.9, whiteSpace: "pre-wrap" }}>
+                  <p style={{ color: "#334155", fontSize: 15, lineHeight: 1.9, whiteSpace: "pre-wrap" }}>
                     {activeTab === "band50" ? sa.band50 : activeTab === "band65" ? sa.band65 : sa.band75}
                   </p>
                   <div style={{ 
-                    marginTop: 16, padding: "12px 16px", background: "#0a0f1e", borderRadius: 8, 
+                    marginTop: 16, padding: "12px 16px", background: "#f8fafc", borderRadius: 8, 
                     borderLeft: `3px solid ${activeTab === "band50" ? "#475569" : activeTab === "band65" ? "#4f8ef7" : "#34d399"}` 
                   }}>
-                    <p style={{ color: "#64748b", fontSize: 13, margin: 0 }}>
+                    <p style={{ color: "#475569", fontSize: 13, margin: 0 }}>
                       {activeTab === "band50" ? (
-                        <>💡 <strong style={{ color: "#94a3b8" }}>What makes this Band 5.0?</strong> It lists data point-by-point without much grouping. Vocabulary is repetitive and sentence structures are very simple.</>
+                        <>💡 <strong style={{ color: "#1e293b" }}>What makes this Band 5.0?</strong> It lists data point-by-point without much grouping. Vocabulary is repetitive and sentence structures are very simple.</>
                       ) : activeTab === "band65" ? (
-                        <>💡 <strong style={{ color: "#94a3b8" }}>What makes this Band 6.5?</strong> It covers the main trends, includes an overview, and uses a range of linking words accurately.</>
+                        <>💡 <strong style={{ color: "#1e293b" }}>What makes this Band 6.5?</strong> It covers the main trends, includes an overview, and uses a range of linking words accurately.</>
                       ) : (
-                        <>⭐ <strong style={{ color: "#94a3b8" }}>What makes this Band 7.5?</strong> More precise vocabulary, varied sentence structures, and analytical observations that go beyond describing numbers.</>
+                        <>⭐ <strong style={{ color: "#1e293b" }}>What makes this Band 7.5?</strong> More precise vocabulary, varied sentence structures, and analytical observations that go beyond describing numbers.</>
                       )}
                     </p>
                   </div>
@@ -631,12 +650,12 @@ export default function App() {
                 </div>
                 {sa.keySentences.map((item: any, i: number) => (
                   <div key={i} style={{ ...s.card, marginBottom: 14 }}>
-                    <div style={{ background: "#0a0f1e", borderRadius: 8, padding: "12px 16px", borderLeft: "3px solid #f7a94f", marginBottom: 12 }}>
-                      <p style={{ color: "#e2e8f0", fontSize: 14, lineHeight: 1.8, margin: 0, fontStyle: "italic" }}>"{item.sentence}"</p>
+                    <div style={{ background: "#f8fafc", borderRadius: 8, padding: "12px 16px", borderLeft: "3px solid #f59e0b", marginBottom: 12 }}>
+                      <p style={{ color: "#1e293b", fontSize: 14, lineHeight: 1.8, margin: 0, fontStyle: "italic" }}>"{item.sentence}"</p>
                     </div>
                     <div style={{ display: "flex", gap: 10, alignItems: "flex-start" }}>
                       <span style={{ fontSize: 18, flexShrink: 0 }}>✅</span>
-                      <p style={{ color: "#94a3b8", fontSize: 14, lineHeight: 1.6, margin: 0 }}>{item.why}</p>
+                      <p style={{ color: "#475569", fontSize: 14, lineHeight: 1.6, margin: 0 }}>{item.why}</p>
                     </div>
                   </div>
                 ))}
@@ -652,24 +671,44 @@ export default function App() {
                 {sa.upgradeTips.map((tip: any, i: number) => (
                   <div key={i} style={{ ...s.card, marginBottom: 14 }}>
                     <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 14 }}>
-                      <span style={{ background: "#3b1d8a", color: "#c4b5fd", border: "1px solid #5b21b6", borderRadius: 6, padding: "2px 10px", fontSize: 11, letterSpacing: "0.06em" }}>{tip.label}</span>
+                      <span style={{ background: "#ede9fe", color: "#6d28d9", border: "1px solid #ddd6fe", borderRadius: 6, padding: "2px 10px", fontSize: 11, letterSpacing: "0.06em" }}>{tip.label}</span>
                     </div>
                     <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginBottom: 12 }}>
-                      <div style={{ background: "#0a0f1e", borderRadius: 8, padding: "10px 14px", borderTop: "2px solid #4f8ef7" }}>
-                        <div style={{ fontSize: 10, color: "#4f8ef7", letterSpacing: "0.08em", marginBottom: 6 }}>BAND 6.5</div>
-                        <p style={{ color: "#94a3b8", fontSize: 13, margin: 0, fontStyle: "italic" }}>"{tip.band65example}"</p>
+                      <div style={{ background: "#f8fafc", borderRadius: 8, padding: "10px 14px", borderTop: "2px solid #3b82f6" }}>
+                        <div style={{ fontSize: 10, color: "#3b82f6", letterSpacing: "0.08em", marginBottom: 6 }}>BAND 6.5</div>
+                        <p style={{ color: "#475569", fontSize: 13, margin: 0, fontStyle: "italic" }}>"{tip.band65example}"</p>
                       </div>
-                      <div style={{ background: "#0a0f1e", borderRadius: 8, padding: "10px 14px", borderTop: "2px solid #34d399" }}>
-                        <div style={{ fontSize: 10, color: "#34d399", letterSpacing: "0.08em", marginBottom: 6 }}>BAND 7.5</div>
-                        <p style={{ color: "#e2e8f0", fontSize: 13, margin: 0, fontStyle: "italic" }}>"{tip.band75example}"</p>
+                      <div style={{ background: "#f8fafc", borderRadius: 8, padding: "10px 14px", borderTop: "2px solid #10b981" }}>
+                        <div style={{ fontSize: 10, color: "#10b981", letterSpacing: "0.08em", marginBottom: 6 }}>BAND 7.5</div>
+                        <p style={{ color: "#1e293b", fontSize: 13, margin: 0, fontStyle: "italic" }}>"{tip.band75example}"</p>
                       </div>
                     </div>
-                    <div style={{ display: "flex", gap: 10, alignItems: "flex-start", padding: "10px 14px", background: "#0a0f1e", borderRadius: 8 }}>
+                    <div style={{ display: "flex", gap: 10, alignItems: "flex-start", padding: "10px 14px", background: "#f1f5f9", borderRadius: 8 }}>
                       <span style={{ fontSize: 16, flexShrink: 0 }}>🚀</span>
-                      <p style={{ color: "#94a3b8", fontSize: 13, lineHeight: 1.6, margin: 0 }}>{tip.tip}</p>
+                      <p style={{ color: "#475569", fontSize: 13, lineHeight: 1.6, margin: 0 }}>{tip.tip}</p>
                     </div>
                   </div>
                 ))}
+              </div>
+            )}
+
+            {/* STRATEGY TIPS */}
+            {activeTab === "strategy" && (
+              <div>
+                <div style={{ ...s.card, marginBottom: 12, padding: "14px 20px" }}>
+                  <p style={{ color: "#64748b", fontSize: 13, margin: 0 }}>Mastering Task 1 requires a clear approach. Follow these four steps to ensure you meet the examiner's criteria for Task Achievement and Coherence.</p>
+                </div>
+                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
+                  {sa.strategy.map((step: any, i: number) => (
+                    <div key={i} style={{ ...s.card, display: "flex", flexDirection: "column", gap: 8 }}>
+                      <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                        <span style={{ background: "#ecfeff", color: "#0891b2", border: "1px solid #cffafe", borderRadius: "50%", width: 24, height: 24, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 12, fontWeight: "bold" }}>{i + 1}</span>
+                        <h4 style={{ fontSize: 15, color: "#1e293b", margin: 0 }}>{step.title}</h4>
+                      </div>
+                      <p style={{ color: "#475569", fontSize: 14, lineHeight: 1.6, margin: 0 }}>{step.text}</p>
+                    </div>
+                  ))}
+                </div>
               </div>
             )}
           </>
