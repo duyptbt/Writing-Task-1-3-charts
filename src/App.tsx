@@ -522,7 +522,7 @@ export default function App() {
                   <div style={{ flex: 1 }}>
                     <span style={{ background: "#e0e7ff", color: "#4338ca", border: "1px solid #c7d2fe", borderRadius: 6, padding: "2px 10px", fontSize: 11, letterSpacing: "0.06em" }}>{task.type}</span>
                     <h3 style={{ fontSize: 17, color: "#1e293b", margin: "8px 0 6px" }}>{task.title}</h3>
-                    <p style={{ color: "#475569", fontSize: 13, lineHeight: 1.5, whiteSpace: "pre-wrap" }}>{task.description}</p>
+                    <p style={{ color: "#1e293b", fontSize: 15, lineHeight: 1.6, whiteSpace: "pre-wrap", fontWeight: "600" }}>{task.description}</p>
                   </div>
                   <button style={s.primaryBtn} onClick={() => startTask(task)}>Start Task →</button>
                 </div>
@@ -546,7 +546,7 @@ export default function App() {
             </div>
 
             <div style={s.card}>
-              <p style={{ color: "#475569", fontSize: 14, lineHeight: 1.6, marginBottom: 16, whiteSpace: "pre-wrap" }}>{selectedTask.description}</p>
+              <p style={{ color: "#1e293b", fontSize: 17, lineHeight: 1.7, marginBottom: 20, whiteSpace: "pre-wrap", fontWeight: "bold" }}>{selectedTask.description}</p>
               <div style={{ background: "#f1f5f9", borderRadius: 8, padding: 16, border: "1px solid #e2e8f0" }}>
                 {renderChart(selectedTask)}
               </div>
@@ -577,6 +577,14 @@ export default function App() {
               <div style={{ display: "flex", gap: 8 }}>
                 <button onClick={() => setPhase("write")} style={s.secondaryBtn}>← Back</button>
                 <button onClick={() => setPhase("select")} style={s.primaryBtn}>Try Another Task</button>
+              </div>
+            </div>
+
+            {/* CHART VIEW IN SAMPLE PHASE */}
+            <div style={{ ...s.card, marginBottom: 24 }}>
+              <p style={{ color: "#1e293b", fontSize: 16, lineHeight: 1.6, marginBottom: 16, whiteSpace: "pre-wrap", fontWeight: "bold" }}>{selectedTask.description}</p>
+              <div style={{ background: "#f1f5f9", borderRadius: 8, padding: 16, border: "1px solid #e2e8f0", maxWidth: 600, margin: "0 auto" }}>
+                {renderChart(selectedTask)}
               </div>
             </div>
 
